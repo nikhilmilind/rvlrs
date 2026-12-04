@@ -8,6 +8,8 @@ dependencies:
 
 # Standard
  - python
+ - build
+ - twine
  - numpy
  - scipy
  - pandas

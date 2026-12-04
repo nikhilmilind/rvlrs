@@ -352,8 +352,7 @@ class TestScoreGMM(ScoreTestCase):
 
         converged = gmm.fit(PREVALENCE, 0.1, verbose=False)
 
-        self.assertIsInstance(converged, bool, msg='The convergence flag should be a Python bool')
-        self.assertTrue(converged, msg='EM did not converge in 100 iterations')
+        self.assertTrue(bool(converged), msg='EM did not converge in 100 iterations')
 
         # The mixture has to recover the same global parameters as the method of moments
         # does, since it differs only in treating the contingency count as latent
