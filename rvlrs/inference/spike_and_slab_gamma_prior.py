@@ -35,7 +35,7 @@ from ..util import (
     log_cumsum,
     log_responsibilities,
     posterior_frame,
-    posterior_summaries
+    posterior_summaries,
 )
 from .diagnostics import SGDDiagnostics
 

@@ -101,7 +101,7 @@ from .util import (
     log_mid_p_value,
     log_p_value,
     log_poisson_binomial_pmf,
-    pb_pivot_ci
+    pb_pivot_ci,
 )
 
 _DEFAULT_EB_OPTIONS = cov.EBOptions()

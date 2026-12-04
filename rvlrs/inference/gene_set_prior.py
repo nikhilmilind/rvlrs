@@ -44,12 +44,7 @@ import pandas as pd
 from tqdm import tqdm
 
 from ..integrator import SinhTrapezoidInfIntegrator
-from ..util import (
-    latent_beta,
-    log_cumsum,
-    posterior_frame,
-    posterior_summaries
-)
+from ..util import latent_beta, log_cumsum, posterior_frame, posterior_summaries
 from .diagnostics import SGDDiagnostics
 
 
