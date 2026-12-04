@@ -2,7 +2,7 @@
 
 # RVLRS
 
-<img src="docs/images/rvlrs_icon.svg" alt="RVLRS logo" align="right" width="180">
+<img src="https://raw.githubusercontent.com/nikhilmilind/rvlrs/refs/heads/main/docs/images/rvlrs_icon.svg" alt="RVLRS logo" align="right" width="180">
 
 Rare variant logistic regression from summaries (RVLRS; pronounced "revelers") is a package
 that provides a toolkit to estimate asymptotic profile log-likelihoods (APPLs; pronounced "apples")
@@ -17,11 +17,7 @@ We also provide various tools for inference. This includes fitting distributions
 unobserved effect sizes, which can be used for parameter inference in hierarchical models
 and Bayesian inference with empirical Bayes machinery.
 
-Please refer to [Usage](usage.md) for instructions and vignettes.
-
-## Installation
-
-## Citation
+Please refer to [Usage](https://nikhilmilind.dev/rvlrs/usage/) for instructions and vignettes.
 
 ## LLM Usage
 

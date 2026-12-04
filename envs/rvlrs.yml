@@ -10,6 +10,7 @@ dependencies:
  - python
  - build
  - twine
+ - grayskull
  - numpy
  - scipy
  - pandas
