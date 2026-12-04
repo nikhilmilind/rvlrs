@@ -1095,7 +1095,8 @@ def _hmc_step(key, eta, phi, R_max, theta, sigma_grid, dt, steps, options):
     r'''Returns the state after one constrained HMC iteration.
 
     Draws a tangent momentum, runs a trajectory, and applies the Metropolis correction.
-    A trajectory whose Newton solves failed is rejected outright.
+    A trajectory whose Newton solves failed, or whose change in energy is NaN, is
+    rejected outright with an acceptance probability of zero.
 
     Args:
         key (jax.Array): The key used for the momentum and the acceptance step.
@@ -1128,7 +1129,8 @@ def _hmc_step(key, eta, phi, R_max, theta, sigma_grid, dt, steps, options):
     H_1 = _hamiltonian(state_1.eta, state_1.p, theta, sigma_grid, phi)
 
     log_accept_ratio = H_0 - H_1
-    log_accept_ratio = jnp.where(state_1.newton_success, log_accept_ratio, -jnp.inf)
+    valid = state_1.newton_success & ~jnp.isnan(log_accept_ratio)
+    log_accept_ratio = jnp.where(valid, log_accept_ratio, -jnp.inf)
     log_accept_prob = jnp.minimum(0.0, log_accept_ratio)
 
     log_u = jnp.log(jax.random.uniform(accept_key))
