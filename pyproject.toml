@@ -64,8 +64,8 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://nikhilmilind.github.io/rvlrs/"
-Documentation = "https://nikhilmilind.github.io/rvlrs/"
+Homepage = "https://nikhilmilind.dev/rvlrs/"
+Documentation = "https://nikhilmilind.dev/rvlrs/"
 Repository = "https://github.com/nikhilmilind/rvlrs"
 Issues = "https://github.com/nikhilmilind/rvlrs/issues"
 
