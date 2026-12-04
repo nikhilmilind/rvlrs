@@ -1,0 +1,33 @@
+# GPU (CUDA 13) build. As with the CPU image, build from the repository root:
+#
+#     docker build -f envs/Dockerfile.gpu -t rvlrs:gpu .
+#
+# Running this image requires an NVIDIA driver on the host that supports CUDA 13
+# and the NVIDIA Container Toolkit. Without `--gpus all` the CUDA libraries are
+# present but no device is visible, and jax silently falls back to CPU.
+
+# linux/amd64 is pinned deliberately. The `gpu` extra in pyproject.toml is
+# gated on `platform_machine == 'x86_64'`, so building on an arm64 host (e.g.
+# Apple Silicon) would silently skip every CUDA dependency and produce a
+# CPU-only image that looks like it succeeded.
+
+FROM --platform=linux/amd64 python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /opt/rvlrs
+
+COPY pyproject.toml README.md LICENSE ./
+COPY rvlrs/ ./rvlrs/
+
+RUN python -m pip install --upgrade pip && \
+    python -m pip install '.[simulation,gpu]'
+
+RUN useradd --create-home --shell /bin/bash rvlrs
+USER rvlrs
+WORKDIR /work
+
+CMD ["python"]

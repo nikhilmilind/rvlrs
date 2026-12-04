@@ -1,0 +1,110 @@
+/* Widen the right-hand table of contents, which lists the module members.
+   The secondary sidebar is only rendered above this breakpoint. */
+@media screen and (min-width: 76.25em) {
+
+  .md-sidebar--secondary {
+    width: 20rem;
+  }
+
+  /* The content column and both sidebars share the grid width, so widen the
+     grid by the same amount to avoid narrowing the content. */
+  .md-grid {
+    max-width: 69rem;
+  }
+
+  /* The theme pins the inner content of a sidebar to 11.5rem with padding, so
+     widening the sidebar alone only adds empty space. */
+  [dir="ltr"] .md-sidebar--secondary .md-sidebar__inner {
+    padding-right: 0;
+  }
+
+  [dir="rtl"] .md-sidebar--secondary .md-sidebar__inner {
+    padding-left: 0;
+  }
+}
+
+/* Citations in docstrings are written as footnotes, so that the markers link to
+   the entry and the entry links back. Python-Markdown emits the entries as a
+   bare horizontal rule followed by an ordered list, which reads as an offcut of
+   the page rather than a section of the documentation. Give the block a heading
+   and the same framing as the other docstring sections instead.
+
+   The block is scoped to .doc-contents so that it only applies to footnotes
+   coming from a docstring, and not to footnotes written in a hand-authored
+   page. */
+.doc-contents .footnote {
+  margin-top: 1.2em;
+  padding-top: 0.6em;
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
+  font-size: 0.85rem;
+}
+
+/* Label the block. The heading is generated rather than written in the
+   docstring, because Python-Markdown decides where to place the block and a
+   written heading would end up in the wrong position. It is applied to the
+   container rather than to the rule below, since `hr` is a void element and
+   support for pseudo-elements on it is inconsistent. */
+.doc-contents .footnote::before {
+  content: "References";
+  display: block;
+  margin-bottom: 0.4em;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+}
+
+/* The rule Python-Markdown emits is redundant now that the container has a
+   border, and it would otherwise sit between the heading and the entries. */
+.doc-contents .footnote > hr {
+  display: none;
+}
+
+/* The entries are numbered to match the superscript markers, so keep the
+   numbers but pull the list flush with the surrounding text. */
+.doc-contents .footnote > ol {
+  margin-left: 1.4em;
+}
+
+.doc-contents .footnote > ol > li {
+  margin-bottom: 0.3em;
+}
+
+/* A reference is usually a full citation followed by a bare URL, which is long
+   enough to overflow the content column on narrow viewports. */
+.doc-contents .footnote > ol > li a:not(.footnote-backref) {
+  overflow-wrap: anywhere;
+}
+
+/* Fallback for a docstring that uses a `References:` section rather than
+   footnotes. Griffe has no reference section of its own, so the section becomes
+   an admonition whose qualifier the theme does not style, leaving it grey and
+   iconless. Match the styling above so the two forms do not look unrelated. */
+.md-typeset .admonition.references,
+.md-typeset details.references {
+  border-color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .references > .admonition-title,
+.md-typeset .references > summary {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .references > .admonition-title::before,
+.md-typeset .references > summary::before {
+  background-color: var(--md-default-fg-color--light);
+  -webkit-mask-image: var(--md-admonition-icon--references);
+  mask-image: var(--md-admonition-icon--references);
+}
+
+:root {
+  --md-admonition-icon--references: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v14l-8-3.5L4 20V6a2 2 0 0 1 2-2Z"/></svg>');
+}
+
+/* Long member names such as SpikeAndSlabNormalPrior are broken mid-word by the
+   theme. Wrap between words instead, and only where the name really is too
+   long for the panel. */
+.md-nav--secondary .md-nav__link .md-ellipsis,
+.md-nav--secondary .md-nav__link .md-typeset {
+  overflow-wrap: normal;
+  word-break: normal;
+}

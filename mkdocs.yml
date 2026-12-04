@@ -1,0 +1,115 @@
+site_name: rvlrs
+site_url: https://nikhilmilind.github.io/rvlrs/
+
+nav:
+  - 'index.md'
+  - Usage:
+    - 'usage.md'
+    - 'usage/regenie_to_inference.md'
+    - 'usage/gmm_diagnostics.md'
+    - 'usage/exporting_likelihoods.md'
+    - 'usage/external_likelihoods.md'
+    - 'usage/sampler_diagnostics.md'
+    - 'usage/inference_diagnostics.md'
+    - 'usage/meta_analysis.md'
+    - 'usage/gene_set_prior.md'
+  - API:
+    - 'api.md'
+    - 'sum_stats.md'
+    - 'integrator.md'
+    - 'score.md'
+    - 'interp.md'
+    - Inference:
+      - 'inference.md'
+      - 'inference/normal_prior.md'
+      - 'inference/spike_and_slab_normal_prior.md'
+      - 'inference/spike_and_slab_gamma_prior.md'
+      - 'inference/ash_prior.md'
+      - 'inference/ash_halfnormal_prior.md'
+      - 'inference/linear_prior.md'
+      - 'inference/gene_set_prior.md'
+      - 'inference/linear_gene_bayes_prior.md'
+      - 'inference/diagnostics.md'
+    - 'covariates.md'
+    - 'util.md'
+  - Internals:
+    - 'internals/covariates.md'
+    - 'internals/simulation.md'
+    - 'internals/util.md'
+
+theme:
+
+  name: material
+  variant: "classic"
+
+  logo: images/rvlrs_icon_simple.svg
+  favicon: images/rvlrs_favicon_simple.svg
+
+  font:
+
+    text: "Source Sans 3"
+
+    code: "Source Code Pro"
+
+  features:
+
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+
+  palette:
+
+    scheme: default
+    primary: black
+
+plugins:
+
+  - search
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          options:
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            docstring_section_style: list
+            separate_signature: true
+            line_length: 80
+            show_root_heading: true
+            show_signature_annotations: true
+
+extra:
+
+  generator: false
+
+repo_url: https://github.com/nikhilmilind/rvlrs
+
+watch:
+  - docs
+  - rvlrs
+
+markdown_extensions:
+
+  - attr_list
+  - admonition
+  - footnotes
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - def_list
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js

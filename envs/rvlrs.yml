@@ -1,0 +1,46 @@
+name: rvlrs
+
+channels:
+ - conda-forge
+ - bioconda
+
+dependencies:
+
+# Standard
+ - python
+ - numpy
+ - scipy
+ - pandas
+ - pyarrow
+ - matplotlib
+ - tqdm
+ - click
+ - statsmodels
+
+# Optimization
+ - jax
+ - optax
+ - optimistix
+
+# Sampling
+ - arviz-stats
+ - blackjax
+ - fastprogress
+
+# Bioinformatics
+ - pyplink
+ - plink2
+
+# Jupyter
+ - ipykernel
+ - ipywidgets
+
+# Documentation
+ - zensical
+ - pygments
+ - mkdocs-material
+ - mkdocstrings>=1.0
+ - mkdocstrings-python>=2.0
+ - griffe>=2.0
+ - ruff
+ - coverage
