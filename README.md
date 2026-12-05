@@ -19,6 +19,14 @@ and Bayesian inference with empirical Bayes machinery.
 
 Please refer to [Usage](https://nikhilmilind.dev/rvlrs/usage/) for instructions and vignettes.
 
+## Installation
+
+Install using `pip`:
+
+```
+pip install rvlrs
+```
+
 ## LLM Usage
 
 Code, documentation, and tests were written with the assistance of [Claude](https://claude.com/). 
