@@ -11,6 +11,9 @@ dependencies:
  - build
  - twine
  - grayskull
+ - conda-recipe-manager>=0.9
+ - conda-smithy
+ - shellcheck
  - numpy
  - scipy
  - pandas

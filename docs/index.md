@@ -19,6 +19,12 @@ Please refer to [Usage](usage.md) for instructions and vignettes.
 
 ## Installation
 
+Install using `pip`:
+
+```
+pip install rvlrs
+```
+
 ## Citation
 
 ## LLM Usage
