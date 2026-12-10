@@ -2,8 +2,8 @@
 
 ![RVLRS logo](images/rvlrs_icon.svg){ align=right width="180" }
 
-Rare variant logistic regression from summaries (RVLRS; pronounced "revelers") is a package
-that provides a toolkit to estimate asymptotic profile log-likelihoods (APPLs; pronounced "apples")
+Rare variant logistic regression from summaries (RVLRS) is a package
+that provides a toolkit to estimate asymptotic profile log-likelihoods (APPLs)
 for binary trait burden tests.
 
 Most burden testing software run and report estimates from score tests. Using the popular
