@@ -25,8 +25,6 @@ Install using `pip`:
 pip install rvlrs
 ```
 
-## Citation
-
 ## LLM Usage
 
 Code, documentation, and tests were written with the assistance of [Claude](https://claude.com/). 
