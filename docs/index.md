@@ -37,3 +37,10 @@ Key algorithms were implemented by hand first, and then tested using LLM assista
 Please report bugs using the issue tracker on the GitHub repository, or contribute a fix directly using
 a pull request. [Contact the maintainers](https://nikhilmilind.dev/contact.html) separately to have 
 your pull request considered.
+
+## Citation
+
+Milind N, Zhu H, Pritchard JK, Spence JP. Approximating full sample likelihoods from case-control 
+rare variant summary statistics. *medRxiv*. 2026.12.08.26369872 (2026).
+DOI: [10.64898/2026.12.08.26369872](https://doi.org/10.64898/2026.12.08.26369872)
+
